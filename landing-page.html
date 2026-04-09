@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>מסחר בשוק ההון - המדריך למתחיל</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Segoe UI', Tahoma, Arial, sans-serif;
+      background-color: #0d1117;
+      color: #e6edf3;
+      line-height: 1.7;
+    }
+
+    /* HERO */
+    .hero {
+      background: linear-gradient(135deg, #0d1117 0%, #161b22 50%, #0d1117 100%);
+      padding: 80px 20px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid #21262d;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(236,72,153,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 16px;
+      position: relative;
+    }
+
+    .hero h1 span {
+      color: #ec4899;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: #8b949e;
+      max-width: 600px;
+      margin: 0 auto 32px;
+      position: relative;
+    }
+
+    .hero-btn {
+      display: inline-block;
+      background: #ec4899;
+      color: #ffffff;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .hero-btn:hover {
+      background: #f472b6;
+      transform: translateY(-2px);
+    }
+
+    /* STATS BAR */
+    .stats-bar {
+      background: #161b22;
+      border-bottom: 1px solid #21262d;
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 0;
+    }
+
+    .stat-item {
+      padding: 24px 40px;
+      text-align: center;
+      border-left: 1px solid #21262d;
+    }
+
+    .stat-item:last-child {
+      border-left: none;
+    }
+
+    .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #38bdf8;
+    }
+
+    .stat-label {
+      font-size: 0.85rem;
+      color: #8b949e;
+      margin-top: 4px;
+    }
+
+    /* SECTIONS */
+    .section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 70px 20px;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 12px;
+      text-align: center;
+    }
+
+    .section-sub {
+      text-align: center;
+      color: #8b949e;
+      margin-bottom: 48px;
+      font-size: 1rem;
+    }
+
+    /* CARDS GRID */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 28px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card:hover {
+      border-color: #38bdf8;
+      transform: translateY(-4px);
+    }
+
+    .card-icon {
+      font-size: 2.2rem;
+      margin-bottom: 14px;
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: #8b949e;
+      font-size: 0.95rem;
+    }
+
+    /* HOW IT WORKS */
+    .steps {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .step {
+      display: flex;
+      align-items: flex-start;
+      gap: 20px;
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      padding: 24px;
+    }
+
+    .step-num {
+      min-width: 44px;
+      height: 44px;
+      background: #ec4899;
+      color: #fff;
+      border-radius: 50%;
+      font-size: 1.2rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .step-content h3 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .step-content p {
+      color: #8b949e;
+      font-size: 0.9rem;
+    }
+
+    /* INSTRUMENTS TABLE */
+    .instruments {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .instruments table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .instruments th {
+      background: #21262d;
+      padding: 16px 20px;
+      text-align: right;
+      font-size: 0.85rem;
+      color: #8b949e;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .instruments td {
+      padding: 16px 20px;
+      border-top: 1px solid #21262d;
+      font-size: 0.95rem;
+      color: #e6edf3;
+    }
+
+    .instruments tr:hover td {
+      background: #1c2128;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-size: 0.78rem;
+      font-weight: 600;
+    }
+
+    .badge-low    { background: rgba(56,189,248,0.2);  color: #38bdf8; }
+    .badge-med    { background: rgba(210,153,34,0.2); color: #d29922; }
+    .badge-high   { background: rgba(248,81,73,0.2);  color: #f85149; }
+
+    /* TIPS */
+    .tips-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+
+    .tip {
+      background: #161b22;
+      border: 1px solid #21262d;
+      border-right: 4px solid #ec4899;
+      border-radius: 8px;
+      padding: 20px;
+    }
+
+    .tip h4 {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 6px;
+    }
+
+    .tip p {
+      color: #8b949e;
+      font-size: 0.88rem;
+    }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(135deg, #161b22, #0d1117);
+      border-top: 1px solid #21262d;
+      text-align: center;
+      padding: 70px 20px;
+    }
+
+    .cta h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #ffffff;
+      margin-bottom: 14px;
+    }
+
+    .cta p {
+      color: #8b949e;
+      font-size: 1rem;
+      margin-bottom: 32px;
+    }
+
+    .cta-btn {
+      display: inline-block;
+      background: #db2777;
+      color: #fff;
+      padding: 14px 40px;
+      border-radius: 8px;
+      font-size: 1.1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: 1px solid #ec4899;
+      transition: background 0.2s, transform 0.2s;
+    }
+
+    .cta-btn:hover {
+      background: #ec4899;
+      transform: translateY(-2px);
+    }
+
+    /* DISCLAIMER */
+    .disclaimer {
+      background: #0d1117;
+      border-top: 1px solid #21262d;
+      text-align: center;
+      padding: 20px;
+      font-size: 0.78rem;
+      color: #484f58;
+    }
+
+    /* DIVIDER */
+    .divider {
+      border: none;
+      border-top: 1px solid #21262d;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 2rem; }
+      .stat-item { padding: 18px 24px; }
+      .stat-number { font-size: 1.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>מסחר ב<span>שוק ההון</span></h1>
+    <p>המדריך הבסיסי שיפתח לך את הדלת לעולם ההשקעות — ברור, פשוט, ומעשי.</p>
+    <a href="#basics" class="hero-btn">התחל ללמוד</a>
+  </section>
+
+  <!-- STATS -->
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-number">+100</div>
+      <div class="stat-label">מדינות עם בורסה פעילה</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">$100T+</div>
+      <div class="stat-label">שווי שוק המניות העולמי</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">~10%</div>
+      <div class="stat-label">תשואה שנתית ממוצעת היסטורית של S&P 500</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/5</div>
+      <div class="stat-label">שעות פעילות מסחר גלובלי</div>
+    </div>
+  </div>
+
+  <!-- BASICS -->
+  <section class="section" id="basics">
+    <h2 class="section-title">מה זה שוק ההון?</h2>
+    <p class="section-sub">שוק ההון הוא מקום (פיזי או דיגיטלי) שבו חברות גייסות כסף ומשקיעים קונים ומוכרים נכסים פיננסיים.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-icon">📈</div>
+        <h3>מניות (Stocks)</h3>
+        <p>כשאתה קונה מניה אתה קונה חלק קטן מחברה. אם החברה מצמחת, המניה עולה בערכה ואתה מרוויח.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🏦</div>
+        <h3>בורסה</h3>
+        <p>הבורסה היא הזירה שבה נסחרים הנכסים. בישראל — הבורסה לניירות ערך בת"א. בעולם — NYSE, NASDAQ ועוד.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💹</div>
+        <h3>מחיר ותשואה</h3>
+        <p>המחיר נקבע לפי היצע וביקוש. תשואה היא הרווח (או הפסד) שעשית ביחס להשקעה המקורית שלך.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">🔄</div>
+        <h3>קנייה ומכירה</h3>
+        <p>קונים נכסים כשמצפים לעלייה, מוכרים כשמצפים לירידה — או ממשים רווחים שנצברו.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">💰</div>
+        <h3>דיבידנד</h3>
+        <p>חלק מהחברות מחלקות רווחים לבעלי המניות — זה נקרא דיבידנד. הכנסה פסיבית מההחזקה.</p>
+      </div>
+      <div class="card">
+        <div class="card-icon">📊</div>
+        <h3>מדדים</h3>
+        <p>מדד כמו S&P 500 עוקב אחרי ביצועי 500 חברות גדולות בארה"ב וממחיש את "מצב השוק".</p>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- HOW IT WORKS -->
+  <section class="section">
+    <h2 class="section-title">איך מתחילים?</h2>
+    <p class="section-sub">5 צעדים פשוטים מהנקודה האפס ועד העסקה הראשונה</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-content">
+          <h3>לימוד בסיסי</h3>
+          <p>הבן מושגים כמו מניה, אג"ח, ETF, תשואה וסיכון. ידע הוא ההשקעה הראשונה שלך.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-content">
+          <h3>בחירת ברוקר / פלטפורמת מסחר</h3>
+          <p>ברוקר הוא מתווך שמבצע את הפקודות שלך. בישראל: מיטב, אקסלנס, IBI ועוד. בחו"ל: Interactive Brokers, eToro.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-content">
+          <h3>פתיחת חשבון והפקדה</h3>
+          <p>פותחים חשבון מסחר, מזהים את עצמכם (KYC) ומפקידים סכום התחלתי — גם סכום קטן מספיק.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-content">
+          <h3>בחירת השקעה ראשונה</h3>
+          <p>מתחילים מומלץ עם ETF מגוון (כמו SPY על S&P 500) — פיזור רחב, סיכון נמוך יחסית.</p>
+        </div>
+      </div>
+      <div class="step">
+        <div class="step-num">5</div>
+        <div class="step-content">
+          <h3>מעקב ולמידה מתמשכת</h3>
+          <p>שוק ההון משתנה — עקוב אחרי הפוזיציות שלך, המשך ללמוד ואל תקבל החלטות מתוך פאניקה.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- INSTRUMENTS -->
+  <section class="section">
+    <h2 class="section-title">סוגי נכסים פיננסיים</h2>
+    <p class="section-sub">כל נכס מגיע עם רמת סיכון ופוטנציאל תשואה שונים</p>
+
+    <div class="instruments">
+      <table>
+        <thead>
+          <tr>
+            <th>נכס</th>
+            <th>תיאור קצר</th>
+            <th>רמת סיכון</th>
+            <th>מתאים ל...</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>מניות</strong></td>
+            <td>חלק בעלות בחברה</td>
+            <td><span class="badge badge-high">גבוה</span></td>
+            <td>משקיעים לטווח בינוני-ארוך</td>
+          </tr>
+          <tr>
+            <td><strong>ETF</strong></td>
+            <td>קרן סל שעוקבת אחרי מדד</td>
+            <td><span class="badge badge-med">בינוני</span></td>
+            <td>מתחילים ומשקיעים פסיביים</td>
+          </tr>
+          <tr>
+            <td><strong>אג"ח</strong></td>
+            <td>הלוואה לחברה / מדינה</td>
+            <td><span class="badge badge-low">נמוך</span></td>
+            <td>שמרנים וקרוב לפרישה</td>
+          </tr>
+          <tr>
+            <td><strong>קרנות נאמנות</strong></td>
+            <td>מנוהלות ע"י מומחים</td>
+            <td><span class="badge badge-med">בינוני</span></td>
+            <td>מי שמעדיף ניהול מקצועי</td>
+          </tr>
+          <tr>
+            <td><strong>קריפטו</strong></td>
+            <td>מטבעות דיגיטליים</td>
+            <td><span class="badge badge-high">גבוה מאוד</span></td>
+            <td>בעלי סיבולת סיכון גבוהה</td>
+          </tr>
+          <tr>
+            <td><strong>אופציות</strong></td>
+            <td>חוזה לקנייה/מכירה בעתיד</td>
+            <td><span class="badge badge-high">גבוה מאוד</span></td>
+            <td>סוחרים מנוסים בלבד</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <hr class="divider" />
+
+  <!-- TIPS -->
+  <section class="section">
+    <h2 class="section-title">עקרונות זהב למשקיע מתחיל</h2>
+    <p class="section-sub">כללים שעשויים לחסוך לך טעויות יקרות</p>
+
+    <div class="tips-grid">
+      <div class="tip">
+        <h4>פזר את ההשקעות</h4>
+        <p>אל תשים את כל הביצים בסל אחד. פיזור בין נכסים, מדינות וסקטורים מקטין סיכון.</p>
+      </div>
+      <div class="tip">
+        <h4>השקע לטווח ארוך</h4>
+        <p>ככל שאופק ההשקעה ארוך יותר, כך כוח הריבית דריבית עובד לטובתך.</p>
+      </div>
+      <div class="tip">
+        <h4>אל תשקיע כסף שתצטרך</h4>
+        <p>השקע רק כסף שאתה יכול "לנעול" לתקופה — לעולם אל תסתמך על שוק ההון לצרכים שוטפים.</p>
+      </div>
+      <div class="tip">
+        <h4>אל תפעל מרגש</h4>
+        <p>פחד ותאוות בצע הם האויבים הגדולים של המשקיע. קבע אסטרטגיה ודבוק בה.</p>
+      </div>
+      <div class="tip">
+        <h4>עלויות חשובות</h4>
+        <p>עמלות, דמי ניהול ומיסים שוחקים תשואה. בחר פלטפורמה זולה ויעילה.</p>
+      </div>
+      <div class="tip">
+        <h4>המשך ללמוד</h4>
+        <p>שוק ההון משתנה כל הזמן. כל ידע נוסף הוא יתרון תחרותי שלך.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <h2>מוכן להתחיל את המסע?</h2>
+    <p>אלפי משקיעים מתחילים כל יום — המפתח הוא לקחת צעד ראשון מושכל.</p>
+    <a href="#basics" class="cta-btn">חזור לתחילת המדריך</a>
+  </section>
+
+  <!-- DISCLAIMER -->
+  <div class="disclaimer">
+    האמור באתר זה הוא למטרות לימוד בלבד ואינו מהווה ייעוץ השקעות. כל השקעה כרוכה בסיכון, כולל אפשרות לאיבוד קרן. יש להתייעץ עם יועץ השקעות מורשה לפני כל החלטה.
+  </div>
+
+</body>
+</html>
